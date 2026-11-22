@@ -5,6 +5,7 @@
     <title>{% block title %}{{ t.app_title }}{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0F5459">
+    <meta name="description" content="{% block meta_description %}{{ t.get('meta_description', 'Check the flood risk of Sindh cities from rainfall or the 72-hour forecast. Educational project, not an official warning. English, Urdu and Sindhi.') }}{% endblock %}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32.png') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icon-192.png') }}">
@@ -169,8 +170,8 @@
             </div>
             {% endblock %}
 
-            {# Inline SVG instead of the ☰ character, which showed as a solid box on some phones. currentColor uses the button's text color. #}
-            <button class="topbar-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            {# Inline SVG instead of the ☰ character, which showed as a solid box on some phones. currentColor uses the button's text color. The label uses t.nav_menu_toggle if translations.py has it, otherwise English. #}
+            <button class="topbar-toggle" id="navToggle" aria-label="{{ t.get('nav_menu_toggle', 'Toggle navigation') }}" aria-expanded="false">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
