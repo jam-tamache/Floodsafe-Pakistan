@@ -2,7 +2,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, abort, render_template, request, send_from_directory
 import requests
 import csv
 from markupsafe import Markup, escape
@@ -949,6 +949,33 @@ def forecast():
     else:
         return _render_risk_result(risk_result, city, forecast_rainfall, "forecast", t, lang, forecast_hours=72)
 
+
+SITE_URL = "https://floodsafepakistan.pythonanywhere.com"
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /result\n"
+        "Disallow: /forecast\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    )
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    paths = ["/", "/how-it-works", "/data-methodology", "/back-test", "/map", "/about", "/floods-2022"]
+    paths += [f"/back-test/{c['id']}" for c in BACKTEST_CASES]
+    urls = "".join(f"<url><loc>{SITE_URL}{escape(p)}</loc></url>" for p in paths)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{urls}</urlset>"
+    )
+    return Response(xml, mimetype="application/xml")
 
 @app.route("/favicon.ico")
 def favicon():
